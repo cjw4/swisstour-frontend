@@ -74,7 +74,10 @@
     "registrationButton": "Registration",
     "resultsButton": "Results",
     "viewOnPdga": "View on PDGA →",
-    "viewResultsOnPdga": "View results on PDGA →"
+    "viewResultsOnPdga": "View results on PDGA →",
+    "listLayout": "List",
+    "tilesLayout": "Tiles",
+    "layoutToggle": "Show events as tiles"
   },
   "eventList": {
     "addEvent": "Add Event",

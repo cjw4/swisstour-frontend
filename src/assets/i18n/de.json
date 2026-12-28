@@ -74,7 +74,10 @@
     "registrationButton": "Anmeldung",
     "resultsButton": "Resultate",
     "viewOnPdga": "Auf PDGA ansehen →",
-    "viewResultsOnPdga": "Resultate auf PDGA ansehen →"
+    "viewResultsOnPdga": "Resultate auf PDGA ansehen →",
+    "listLayout": "Liste",
+    "tilesLayout": "Kacheln",
+    "layoutToggle": "Turniere als Kacheln anzeigen"
   },
   "eventList": {
     "addEvent": "Turnier hinzufügen",

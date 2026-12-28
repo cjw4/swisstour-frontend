@@ -37,6 +37,7 @@ describe('EventListPublicComponent', () => {
 
     fixture = TestBed.createComponent(EventListPublicComponent);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('events', []);
     fixture.detectChanges();
   });
 

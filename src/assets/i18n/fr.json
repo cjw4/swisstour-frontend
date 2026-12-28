@@ -74,7 +74,10 @@
     "registrationButton": "Inscription",
     "resultsButton": "Résultats",
     "viewOnPdga": "Voir sur PDGA →",
-    "viewResultsOnPdga": "Voir les résultats sur PDGA →"
+    "viewResultsOnPdga": "Voir les résultats sur PDGA →",
+    "listLayout": "Liste",
+    "tilesLayout": "Tuiles",
+    "layoutToggle": "Afficher les tournois en tuiles"
   },
   "eventList": {
     "addEvent": "Ajouter un Tournoi",

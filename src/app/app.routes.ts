@@ -11,17 +11,17 @@ import { appSettings } from './app.settings';
 import { PlayerDetailsResolver } from './features/players/player-details/player-details.resolver';
 import { FeedbackComponent } from './features/static/feedback/feedback.component';
 import { FaqComponent } from './features/static/faq/faq.component';
-import { EventListPublicComponent } from './features/events/event-list-public/event-list-public.component';
+import { EventsPublicComponent } from './features/events/events-public/events-public.component';
 import { LeadersComponent } from './features/standings/leaders/leaders.component';
 
 export const routes: Routes = [
   {
     path: '',
-    component: EventListPublicComponent
+    component: EventsPublicComponent
   },
   {
     path: 'event-list/:year',
-    component: EventListPublicComponent
+    component: EventsPublicComponent
   },
   {
     path: 'events',

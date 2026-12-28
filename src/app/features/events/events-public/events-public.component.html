@@ -1,0 +1,30 @@
+@let events = events$ | async;
+
+<div class="mx-4 sm:mx-6 md:mx-15 py-5 md:grid md:grid-cols-[1fr_auto_1fr] md:items-center">
+  <h1 class="text-center text-3xl md:col-start-2">{{ year }} {{ 'eventListPublic.title' | translate }}</h1>
+
+  @if (isDesktop()) {
+    <div class="flex items-center gap-2 justify-self-end text-sm text-gray-700">
+      <span aria-hidden="true">{{ 'eventListPublic.listLayout' | translate }}</span>
+      <mat-slide-toggle
+        hideIcon
+        [checked]="tilesSelected()"
+        (change)="tilesSelected.set($event.checked)"
+        [aria-label]="'eventListPublic.layoutToggle' | translate"
+      />
+      <span aria-hidden="true">{{ 'eventListPublic.tilesLayout' | translate }}</span>
+    </div>
+  }
+</div>
+
+<app-local-loading-indicator [loading]="loading()" />
+
+@if (events !== null && events.length > 0) {
+  @if (showTiles()) {
+    <app-event-tiles-public [events]="events" />
+  } @else {
+    <app-event-list-public [events]="events" />
+  }
+} @else if (events !== null) {
+  <p class="mx-4 sm:mx-6 md:mx-15">{{ 'eventListPublic.noEvents' | translate }} {{ year }}</p>
+}
