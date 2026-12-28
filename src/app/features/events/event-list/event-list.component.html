@@ -127,7 +127,7 @@
                 }
               </td>
               <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                {{ event.startDate | dateRange: event.endDate }}
+                {{ event.startDate | dateRange: event.endDate : language() }}
               </td>
               <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ event.eventId }}</td>
               <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ event.displayName }}</td>
@@ -152,7 +152,7 @@
                 }
               }
               <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                {{ event.registrationStart | dateRange: undefined }}
+                {{ event.registrationStart | dateRange: undefined : language() }}
               </td>
               <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ event.infoLink }}</td>
               <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ event.registrationLink }}</td>

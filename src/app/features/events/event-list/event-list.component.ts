@@ -8,6 +8,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { BannerService, BannerType } from '../../../core/services/banner.service';
 import { LoadingService } from '../../../core/services/loading.service';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { LanguageService } from '../../../core/services/language.service';
 import { DateRangePipe } from '../../../shared/pipes/date-range.pipe';
 
 @Component({
@@ -27,6 +28,7 @@ export class EventListComponent implements OnInit {
   private translateService = inject(TranslateService);
   private cdr = inject(ChangeDetectorRef);
   appSettings = inject(APP_SETTINGS);
+  language = inject(LanguageService).currentLanguage;
 
   // inputs and outputs
   events = input<EventDto[]>();

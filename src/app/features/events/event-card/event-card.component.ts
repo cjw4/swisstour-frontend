@@ -1,16 +1,18 @@
-import { Component, computed, input, signal } from '@angular/core';
+import { Component, computed, inject, input, signal } from '@angular/core';
 import { NgClass } from '@angular/common';
 import { EventDto } from '../../../api/models/event-dto';
-import { DateRangePipe } from '../../../shared/pipes/date-range.pipe';
+import { LanguageService } from '../../../core/services/language.service';
 import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-event-card',
-  imports: [NgClass, DateRangePipe, TranslateModule],
+  imports: [NgClass, TranslateModule],
   templateUrl: './event-card.component.html',
   styleUrl: './event-card.component.css'
 })
 export class EventCardComponent {
+  private language = inject(LanguageService).currentLanguage;
+
   readonly eventDto = input.required<EventDto>();
 
   isExpanded = signal(false);
@@ -36,7 +38,7 @@ export class EventCardComponent {
 
   startMonthAbbr = computed(() => {
     const start = this.eventDto().startDate;
-    return start ? new Date(start).toLocaleDateString('en-US', { month: 'short' }) : '';
+    return start ? new Date(start).toLocaleDateString(this.language(), { month: 'short' }) : '';
   });
 
   endDay = computed(() => {
@@ -46,7 +48,12 @@ export class EventCardComponent {
 
   endMonthAbbr = computed(() => {
     const end = this.eventDto().endDate;
-    return end ? new Date(end).toLocaleDateString('en-US', { month: 'short' }) : '';
+    return end ? new Date(end).toLocaleDateString(this.language(), { month: 'short' }) : '';
+  });
+
+  registrationDate = computed(() => {
+    const date = this.eventDto().registrationStart;
+    return date ? new Date(date).toLocaleDateString(this.language(), { month: 'long', day: 'numeric' }) : '';
   });
 
   isMultiDay = computed(() => {

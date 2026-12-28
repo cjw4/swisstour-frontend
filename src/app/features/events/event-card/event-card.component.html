@@ -87,7 +87,7 @@
         @if (eventDto().registrationStart) {
           <p class="text-sm text-gray-600">
             <span class="font-medium">{{ 'eventListPublic.registration' | translate }}:</span>
-            {{ eventDto().registrationStart | dateRange: undefined }}
+            {{ registrationDate() }}
           </p>
         }
         <div class="flex flex-wrap gap-2">

@@ -1,6 +1,7 @@
-import { Component, input } from '@angular/core';
+import { Component, inject, input } from '@angular/core';
 import { EventDto } from '../../../api/models';
 import { TranslateModule } from '@ngx-translate/core';
+import { LanguageService } from '../../../core/services/language.service';
 import { DateRangePipe } from '../../../shared/pipes/date-range.pipe';
 
 @Component({
@@ -10,6 +11,8 @@ import { DateRangePipe } from '../../../shared/pipes/date-range.pipe';
   styleUrl: './event-list-public.component.css'
 })
 export class EventListPublicComponent {
+  language = inject(LanguageService).currentLanguage;
+
   readonly events = input.required<EventDto[]>();
 
   today = new Date().toISOString().split('T')[0];
