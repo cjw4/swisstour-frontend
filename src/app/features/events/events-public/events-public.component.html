@@ -8,8 +8,8 @@
       <span aria-hidden="true">{{ 'eventListPublic.listLayout' | translate }}</span>
       <mat-slide-toggle
         hideIcon
-        [checked]="tilesSelected()"
-        (change)="tilesSelected.set($event.checked)"
+        [checked]="viewType() === 'tiles'"
+        (change)="selectViewType($event.checked ? 'tiles' : 'list')"
         [aria-label]="'eventListPublic.layoutToggle' | translate"
       />
       <span aria-hidden="true">{{ 'eventListPublic.tilesLayout' | translate }}</span>

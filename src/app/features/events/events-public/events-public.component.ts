@@ -15,6 +15,9 @@ import { EventTilesPublicComponent } from '../event-tiles-public/event-tiles-pub
 
 // Same width as Tailwind's `md` breakpoint, where the navbar switches to its desktop version
 const DESKTOP_QUERY = '(min-width: 48rem)';
+const VIEW_TYPE_STORAGE_KEY = 'eventViewType';
+
+type EventViewType = 'list' | 'tiles';
 
 @Component({
   selector: 'app-events-public',
@@ -41,8 +44,9 @@ export class EventsPublicComponent implements OnInit {
   isDesktop = toSignal(this.breakpointObserver.observe(DESKTOP_QUERY).pipe(map((state) => state.matches)), {
     initialValue: this.breakpointObserver.isMatched(DESKTOP_QUERY)
   });
-  tilesSelected = signal(true);
-  showTiles = computed(() => !this.isDesktop() || this.tilesSelected());
+  // Tiles are the default unless the list was explicitly selected before
+  viewType = signal<EventViewType>(localStorage.getItem(VIEW_TYPE_STORAGE_KEY) === 'list' ? 'list' : 'tiles');
+  showTiles = computed(() => !this.isDesktop() || this.viewType() === 'tiles');
 
   ngOnInit(): void {
     const yearParam = Number(this.activatedRoute.snapshot.paramMap.get('year'));
@@ -52,5 +56,10 @@ export class EventsPublicComponent implements OnInit {
 
     this.loading.set(true);
     this.events$ = this.eventService.getEvents({ year: this.year }).pipe(finalize(() => this.loading.set(false)));
+  }
+
+  selectViewType(viewType: EventViewType): void {
+    this.viewType.set(viewType);
+    localStorage.setItem(VIEW_TYPE_STORAGE_KEY, viewType);
   }
 }
