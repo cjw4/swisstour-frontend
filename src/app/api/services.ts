@@ -7,4 +7,5 @@ export { EventsService } from './services/events.service';
 export { LogInService } from './services/log-in.service';
 export { CreateUserService } from './services/create-user.service';
 export { StandingsService } from './services/standings.service';
+export { EventTypesService } from './services/event-types.service';
 export { HomeResourceService } from './services/home-resource.service';

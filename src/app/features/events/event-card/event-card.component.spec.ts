@@ -6,6 +6,7 @@ import { EventCardComponent } from './event-card.component';
 const baseEventDto: EventDto = {
   isChampionship: false,
   isSwisstour: true,
+  eventTypes: [1],
   points: 0,
   displayName: 'Test Event',
   startDate: '2026-08-01',

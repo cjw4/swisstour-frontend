@@ -329,6 +329,22 @@
         }
       }
     },
+    "/api/event-types": {
+      "get": {
+        "tags": ["Event Types"],
+        "operationId": "getEventTypes",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": { "type": "array", "items": { "$ref": "#/components/schemas/EventTypeDTO" } }
+              }
+            }
+          }
+        }
+      }
+    },
     "/": {
       "get": {
         "tags": ["home-resource"],
@@ -387,11 +403,17 @@
           "swisstourType": { "type": "string", "maxLength": 50, "minLength": 0 },
           "startDate": { "type": "string", "format": "date" },
           "endDate": { "type": "string", "format": "date" },
+          "eventTypes": {
+            "type": "array",
+            "items": { "type": "integer", "format": "int32", "enum": [1, 2, 3, 4] },
+            "minItems": 1,
+            "uniqueItems": true
+          },
           "isChampionship": { "type": "boolean" },
           "isSwisstour": { "type": "boolean" },
           "hasResults": { "type": "boolean" }
         },
-        "required": ["isChampionship", "isSwisstour", "points"]
+        "required": ["eventTypes", "isChampionship", "isSwisstour", "points"]
       },
       "CustomUser": {
         "type": "object",
@@ -403,8 +425,8 @@
           "eventId": { "type": "integer", "format": "int64" },
           "points": { "type": "number", "format": "double" },
           "eventPoints": { "type": "integer", "format": "int32" },
-          "championship": { "type": "boolean" },
-          "included": { "type": "boolean" }
+          "included": { "type": "boolean" },
+          "championship": { "type": "boolean" }
         }
       },
       "StandingDTO": {
@@ -439,6 +461,11 @@
           "swisstourType": { "type": "string" },
           "startDate": { "type": "string", "format": "date" },
           "endDate": { "type": "string", "format": "date" },
+          "eventTypes": {
+            "type": "array",
+            "items": { "type": "integer", "format": "int32", "enum": [1, 2, 3, 4] },
+            "uniqueItems": true
+          },
           "division": { "type": "string" },
           "tournamentPlace": { "type": "integer", "format": "int32" },
           "tournamentRating": { "type": "integer", "format": "int32" },
@@ -455,6 +482,10 @@
           "roundRating": { "type": "integer", "format": "int32" },
           "roundScore": { "type": "integer", "format": "int32" }
         }
+      },
+      "EventTypeDTO": {
+        "type": "object",
+        "properties": { "id": { "type": "integer", "format": "int32" }, "value": { "type": "string" } }
       }
     },
     "securitySchemes": {

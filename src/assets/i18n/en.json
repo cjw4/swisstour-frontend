@@ -52,12 +52,18 @@
     "swisstourType": "Swisstour Type",
     "year": "Year",
     "chChampionship": "CH Championship",
-    "swisstourEvent": "Swisstour Event",
+    "eventTypes": "Event Types",
     "saveEvent": "Save Event",
     "cancel": "Cancel",
     "required": "* required",
     "minLength": "* minimum of 3 characters",
     "mustBeNumber": "* must be a number"
+  },
+  "eventTypes": {
+    "SWISSTOUR": "Swisstour",
+    "JUNIOR_CUP": "Junior Cup",
+    "DOUBLES": "Doubles",
+    "INDEPENDENT": "Independent"
   },
   "eventListPublic": {
     "title": "Swisstour Events",

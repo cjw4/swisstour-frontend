@@ -4,6 +4,7 @@
 export type { CustomUser } from './models/custom-user';
 export type { EventDto } from './models/event-dto';
 export type { EventPointsDto } from './models/event-points-dto';
+export type { EventTypeDto } from './models/event-type-dto';
 export type { PlayerDto } from './models/player-dto';
 export type { PlayerEventsDto } from './models/player-events-dto';
 export type { RoundDtOsmall } from './models/round-dt-osmall';

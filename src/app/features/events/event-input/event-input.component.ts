@@ -1,3 +1,4 @@
+import { AsyncPipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, inject, input, OnInit, output, signal } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
@@ -7,6 +8,7 @@ import { BannerInfo } from '../../../interfaces/banner-info';
 import { EventDto } from '../../../api/models/event-dto';
 import { ActivatedRoute, Router } from '@angular/router';
 import { EventsService } from '../../../api/services/events.service';
+import { EventTypesService } from '../../../api/services/event-types.service';
 import { BannerService, BannerType } from '../../../core/services/banner.service';
 import { LoadingService } from '../../../core/services/loading.service';
 import { AuthService } from '../../../core/auth/auth.service';
@@ -19,9 +21,13 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatButtonModule } from '@angular/material/button';
 import { MAT_DATE_LOCALE, provideNativeDateAdapter } from '@angular/material/core';
 
+// Id of the SWISSTOUR event type in the backend
+const SWISSTOUR_EVENT_TYPE = 1;
+
 @Component({
   selector: 'app-event-create',
   imports: [
+    AsyncPipe,
     ReactiveFormsModule,
     TranslateModule,
     MatDatepickerModule,
@@ -43,6 +49,7 @@ import { MAT_DATE_LOCALE, provideNativeDateAdapter } from '@angular/material/cor
 export class EventInputComponent implements OnInit {
   // inject dependencies
   eventService = inject(EventsService);
+  eventTypesService = inject(EventTypesService);
   bannerService = inject(BannerService);
   router = inject(Router);
   activatedRoute = inject(ActivatedRoute);
@@ -53,11 +60,18 @@ export class EventInputComponent implements OnInit {
   //variables
   event = input<EventDto>();
   isEvent = signal(false);
+  isSwisstour = signal(false);
+  eventTypes$ = this.eventTypesService.getEventTypes();
   eventId: number | null = null;
   editMode = false;
 
   // lifecycle hooks
   ngOnInit(): void {
+    // The swisstour fields are only shown and validated for swisstour events
+    this.eventForm.controls.eventTypes.valueChanges.subscribe((eventTypes) => {
+      this.updateSwisstourFieldsState(eventTypes);
+    });
+
     // check if the parameter id exists
     this.activatedRoute.paramMap.subscribe((params) => {
       const id = params.get('id');
@@ -80,7 +94,7 @@ export class EventInputComponent implements OnInit {
             registrationStart: event.registrationStart,
             swisstourType: event.swisstourType,
             isChampionship: event.isChampionship,
-            isSwisstour: event.isSwisstour,
+            eventTypes: event.eventTypes,
             startDate: event.startDate,
             endDate: event.endDate
           });
@@ -104,19 +118,30 @@ export class EventInputComponent implements OnInit {
     }
   }
 
+  private updateSwisstourFieldsState(eventTypes: EventDto['eventTypes'] | null): void {
+    const isSwisstour = eventTypes?.includes(SWISSTOUR_EVENT_TYPE) ?? false;
+    const { points, swisstourType } = this.eventForm.controls;
+    this.isSwisstour.set(isSwisstour);
+    // Disabled controls are excluded from the form validation
+    [points, swisstourType].forEach((control) => (isSwisstour ? control.enable() : control.disable()));
+  }
+
   // create form
   eventForm = new FormGroup({
     eventId: new FormControl<number | null>(null),
     displayName: new FormControl('', [Validators.required, Validators.minLength(3)]),
     city: new FormControl(''),
-    points: new FormControl<number | null>(null, [Validators.required, Validators.pattern(/^\d+$/)]),
+    eventTypes: new FormControl<EventDto['eventTypes']>([], [Validators.required]),
+    points: new FormControl<number | null>({ value: null, disabled: true }, [
+      Validators.required,
+      Validators.pattern(/^\d+$/)
+    ]),
     year: new FormControl<number | null>(null, [Validators.required, Validators.pattern(/^\d+$/)]),
     infoLink: new FormControl(''),
     registrationLink: new FormControl(''),
     registrationStart: new FormControl(''),
-    swisstourType: new FormControl(''),
+    swisstourType: new FormControl({ value: '', disabled: true }, [Validators.required]),
     isChampionship: new FormControl(false),
-    isSwisstour: new FormControl(false),
     startDate: new FormControl(''),
     endDate: new FormControl('')
   });
@@ -149,19 +174,21 @@ export class EventInputComponent implements OnInit {
     }
 
     const rawValue = this.eventForm.getRawValue();
+    const isSwisstour = this.isSwisstour();
     const formValue: EventDto = {
       ...rawValue,
       displayName: rawValue.displayName ?? undefined,
       infoLink: rawValue.infoLink ?? undefined,
       registrationLink: rawValue.registrationLink ?? undefined,
       registrationStart: this.formatDate(rawValue.registrationStart),
-      swisstourType: rawValue.swisstourType ?? undefined,
+      eventTypes: rawValue.eventTypes ?? [],
+      swisstourType: isSwisstour ? (rawValue.swisstourType ?? undefined) : undefined,
       eventId: rawValue.eventId ?? undefined,
-      points: rawValue.points ?? 0,
+      points: isSwisstour ? (rawValue.points ?? 0) : 0,
       year: rawValue.year ?? undefined,
       city: rawValue.city ?? undefined,
       isChampionship: rawValue.isChampionship ?? false,
-      isSwisstour: rawValue.isSwisstour ?? false,
+      isSwisstour,
       startDate: this.formatDate(rawValue.startDate),
       endDate: this.formatDate(rawValue.endDate)
     };
@@ -206,6 +233,14 @@ export class EventInputComponent implements OnInit {
 
   get displayName() {
     return this.eventForm.get('displayName');
+  }
+
+  get eventTypes() {
+    return this.eventForm.get('eventTypes');
+  }
+
+  get swisstourType() {
+    return this.eventForm.get('swisstourType');
   }
 
   get points() {
