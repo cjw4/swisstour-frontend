@@ -1,10 +1,27 @@
 @let events = events$ | async;
 
 <div class="mx-4 sm:mx-6 md:mx-15 py-5 md:grid md:grid-cols-[1fr_auto_1fr] md:items-center">
-  <h1 class="text-center text-3xl md:col-start-2">{{ year }} {{ 'eventListPublic.title' | translate }}</h1>
+  <h1 class="text-center text-3xl md:col-start-2 md:row-start-1">
+    {{ year }} {{ 'eventListPublic.title' | translate }}
+  </h1>
+
+  @if (eventTypes$ | async; as eventTypes) {
+    <mat-form-field
+      appearance="outline"
+      subscriptSizing="dynamic"
+      class="mt-4 w-full md:col-start-1 md:row-start-1 md:mt-0 md:max-w-60"
+    >
+      <mat-label>{{ 'eventListPublic.filterByType' | translate }}</mat-label>
+      <mat-select multiple [value]="selectedTypes()" (selectionChange)="selectTypes($event.value)">
+        @for (type of eventTypes; track type.id) {
+          <mat-option [value]="type.id">{{ 'eventTypes.' + type.value | translate }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  }
 
   @if (isDesktop()) {
-    <div class="flex items-center gap-2 justify-self-end text-sm text-gray-700">
+    <div class="md:col-start-3 md:row-start-1 flex items-center gap-2 justify-self-end text-sm text-gray-700">
       <span aria-hidden="true">{{ 'eventListPublic.listLayout' | translate }}</span>
       <mat-slide-toggle
         hideIcon
@@ -26,5 +43,11 @@
     <app-event-list-public [events]="events" />
   }
 } @else if (events !== null) {
-  <p class="mx-4 sm:mx-6 md:mx-15">{{ 'eventListPublic.noEvents' | translate }} {{ year }}</p>
+  <p class="mx-4 sm:mx-6 md:mx-15">
+    @if (selectedTypes().length > 0) {
+      {{ 'eventListPublic.noEventsForFilter' | translate }}
+    } @else {
+      {{ 'eventListPublic.noEvents' | translate }} {{ year }}
+    }
+  </p>
 }

@@ -83,7 +83,9 @@
     "viewResultsOnPdga": "Voir les résultats sur PDGA →",
     "listLayout": "Liste",
     "tilesLayout": "Tuiles",
-    "layoutToggle": "Afficher les tournois en tuiles"
+    "layoutToggle": "Afficher les tournois en tuiles",
+    "filterByType": "Filtrer par type",
+    "noEventsForFilter": "Aucun tournoi pour les types sélectionnés"
   },
   "eventList": {
     "addEvent": "Ajouter un Tournoi",

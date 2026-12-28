@@ -83,7 +83,9 @@
     "viewResultsOnPdga": "View results on PDGA →",
     "listLayout": "List",
     "tilesLayout": "Tiles",
-    "layoutToggle": "Show events as tiles"
+    "layoutToggle": "Show events as tiles",
+    "filterByType": "Filter by type",
+    "noEventsForFilter": "No events match the selected types"
   },
   "eventList": {
     "addEvent": "Add Event",

@@ -83,7 +83,9 @@
     "viewResultsOnPdga": "Resultate auf PDGA ansehen →",
     "listLayout": "Liste",
     "tilesLayout": "Kacheln",
-    "layoutToggle": "Turniere als Kacheln anzeigen"
+    "layoutToggle": "Turniere als Kacheln anzeigen",
+    "filterByType": "Nach Art filtern",
+    "noEventsForFilter": "Keine Turniere für die ausgewählten Arten"
   },
   "eventList": {
     "addEvent": "Turnier hinzufügen",
