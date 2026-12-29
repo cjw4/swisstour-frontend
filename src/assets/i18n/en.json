@@ -51,16 +51,23 @@
     "swisstourPoints": "Swisstour Points",
     "swisstourType": "Swisstour Type",
     "year": "Year",
-    "chChampionship": "CH Championship",
-    "swisstourEvent": "Swisstour Event",
+    "eventTypes": "Event Types",
     "saveEvent": "Save Event",
     "cancel": "Cancel",
     "required": "* required",
     "minLength": "* minimum of 3 characters",
     "mustBeNumber": "* must be a number"
   },
+  "eventTypes": {
+    "SWISSTOUR": "Swisstour",
+    "JUNIOR_CUP": "Junior Cup",
+    "DOUBLES": "Doubles",
+    "INDEPENDENT": "Independent",
+    "SWISS_CHAMPIONSHIP": "Swiss Championship",
+    "WOMENS": "Women's"
+  },
   "eventListPublic": {
-    "title": "Swisstour Events",
+    "title": "Swiss Disc Golf Calendar",
     "date": "Date",
     "displayName": "Event",
     "location": "Location",
@@ -72,7 +79,14 @@
     "noEvents": "No events listed for",
     "infoButton": "Info",
     "registrationButton": "Registration",
-    "resultsButton": "Results"
+    "resultsButton": "Results",
+    "viewOnPdga": "View on PDGA →",
+    "viewResultsOnPdga": "View results on PDGA →",
+    "listLayout": "List",
+    "tilesLayout": "Tiles",
+    "layoutToggle": "Show events as tiles",
+    "filterByType": "Filter by type",
+    "noEventsForFilter": "No events match the selected types"
   },
   "eventList": {
     "addEvent": "Add Event",
@@ -84,6 +98,7 @@
     "championship": "Championship",
     "date": "Date",
     "addResults": "Add Results",
+    "addResultsRequirements": "Only possible for Swisstour events with a PDGA event number",
     "removeResults": "Remove Results",
     "loading": "Loading...",
     "deleteConfirm": "Are you sure you want to delete pdga event"

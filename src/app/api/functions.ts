@@ -45,5 +45,7 @@ export type { CreateUser$Params as CreateUser$Params } from './fn/create-user/cr
 export { createUser as createUser } from './fn/create-user/create-user';
 export type { GetStandings$Params as GetStandings$Params } from './fn/standings/get-standings';
 export { getStandings as getStandings } from './fn/standings/get-standings';
+export type { GetEventTypes$Params as GetEventTypes$Params } from './fn/event-types/get-event-types';
+export { getEventTypes as getEventTypes } from './fn/event-types/get-event-types';
 export type { Index$Params as Index$Params } from './fn/home-resource/index';
 export { index as index } from './fn/home-resource/index';

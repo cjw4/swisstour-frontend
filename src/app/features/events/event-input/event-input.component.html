@@ -98,32 +98,51 @@
         <input matInput type="text" formControlName="infoLink" title="Info Link" />
       </mat-form-field>
     </div>
-    <!-- Swisstour Points -->
+    <!-- Event Types -->
     <div class="flex justify-center items-center">
       <mat-form-field appearance="outline" subscriptSizing="dynamic" class="w-half">
-        <mat-label>{{ 'eventInput.swisstourPoints' | translate }}</mat-label>
-        <input matInput type="number" formControlName="points" title="Swisstour Points" />
-        @if (points?.errors?.['required'] && points?.touched) {
+        <mat-label>{{ 'eventInput.eventTypes' | translate }}</mat-label>
+        <mat-select formControlName="eventTypes" title="Event Types" multiple>
+          @for (type of eventTypes$ | async; track type.id) {
+            <mat-option [value]="type.id">{{ 'eventTypes.' + type.value | translate }}</mat-option>
+          }
+        </mat-select>
+        @if (eventTypes?.errors?.['required'] && eventTypes?.touched) {
           <mat-error>{{ 'eventInput.required' | translate }}</mat-error>
         }
-        @if (points?.errors?.['pattern'] && points?.touched) {
-          <mat-error>{{ 'eventInput.mustBeNumber' | translate }}</mat-error>
-        }
       </mat-form-field>
     </div>
-    <!-- Swisstour Type -->
-    <div class="flex justify-center items-center">
-      <mat-form-field appearance="outline" subscriptSizing="dynamic" class="w-half">
-        <mat-label>{{ 'eventInput.swisstourType' | translate }}</mat-label>
-        <mat-select formControlName="swisstourType" title="Swisstour Type">
-          <mat-option value="Challenger_50">Challenger - 50</mat-option>
-          <mat-option value="Challenger">Challenger - 100</mat-option>
-          <mat-option value="Pro">Pro</mat-option>
-          <mat-option value="Championship">Championship</mat-option>
-          <mat-option value="Finals">Finals</mat-option>
-        </mat-select>
-      </mat-form-field>
-    </div>
+    @if (isSwisstour()) {
+      <!-- Swisstour Points -->
+      <div class="flex justify-center items-center">
+        <mat-form-field appearance="outline" subscriptSizing="dynamic" class="w-half">
+          <mat-label>{{ 'eventInput.swisstourPoints' | translate }}</mat-label>
+          <input matInput type="number" formControlName="points" title="Swisstour Points" />
+          @if (points?.errors?.['required'] && points?.touched) {
+            <mat-error>{{ 'eventInput.required' | translate }}</mat-error>
+          }
+          @if (points?.errors?.['pattern'] && points?.touched) {
+            <mat-error>{{ 'eventInput.mustBeNumber' | translate }}</mat-error>
+          }
+        </mat-form-field>
+      </div>
+      <!-- Swisstour Type -->
+      <div class="flex justify-center items-center">
+        <mat-form-field appearance="outline" subscriptSizing="dynamic" class="w-half">
+          <mat-label>{{ 'eventInput.swisstourType' | translate }}</mat-label>
+          <mat-select formControlName="swisstourType" title="Swisstour Type">
+            <mat-option value="Challenger_50">Challenger - 50</mat-option>
+            <mat-option value="Challenger">Challenger - 100</mat-option>
+            <mat-option value="Pro">Pro</mat-option>
+            <mat-option value="Championship">Championship</mat-option>
+            <mat-option value="Finals">Finals</mat-option>
+          </mat-select>
+          @if (swisstourType?.errors?.['required'] && swisstourType?.touched) {
+            <mat-error>{{ 'eventInput.required' | translate }}</mat-error>
+          }
+        </mat-form-field>
+      </div>
+    }
     <!-- Year -->
     <div class="flex justify-center items-center">
       <mat-form-field appearance="outline" subscriptSizing="dynamic" class="w-half">
@@ -136,18 +155,6 @@
           <mat-error>{{ 'eventInput.mustBeNumber' | translate }}</mat-error>
         }
       </mat-form-field>
-    </div>
-    <!-- CH Championship Boolean -->
-    <div class="flex justify-center items-center">
-      <mat-checkbox formControlName="isChampionship" color="primary">
-        {{ 'eventInput.chChampionship' | translate }}
-      </mat-checkbox>
-    </div>
-    <!-- Swisstour Boolean -->
-    <div class="flex justify-center items-center">
-      <mat-checkbox formControlName="isSwisstour" color="primary">
-        {{ 'eventInput.swisstourEvent' | translate }}
-      </mat-checkbox>
     </div>
     <!-- Buttons -->
     <div class="flex justify-center items-center">

@@ -5,6 +5,7 @@ import { of } from 'rxjs';
 
 import { EventInputComponent } from './event-input.component';
 import { EventsService } from '../../../api/services/events.service';
+import { EventTypesService } from '../../../api/services/event-types.service';
 import { BannerService } from '../../../core/services/banner.service';
 import { LoadingService } from '../../../core/services/loading.service';
 import { AuthService } from '../../../core/auth/auth.service';
@@ -14,6 +15,10 @@ const eventsServiceMock = {
   getEvent: jasmine.createSpy('getEvent').and.returnValue(of({})),
   createEvent: jasmine.createSpy('createEvent'),
   updateEvent: jasmine.createSpy('updateEvent')
+};
+
+const eventTypesServiceMock = {
+  getEventTypes: jasmine.createSpy('getEventTypes').and.returnValue(of([]))
 };
 
 const bannerServiceMock = {
@@ -47,6 +52,7 @@ describe('EventInputComponent', () => {
       providers: [
         provideRouter([]),
         { provide: EventsService, useValue: eventsServiceMock },
+        { provide: EventTypesService, useValue: eventTypesServiceMock },
         { provide: BannerService, useValue: bannerServiceMock },
         { provide: LoadingService, useValue: loadingServiceMock },
         { provide: AuthService, useValue: authServiceMock },

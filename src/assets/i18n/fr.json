@@ -51,16 +51,23 @@
     "swisstourPoints": "Points Swisstour",
     "swisstourType": "Type Swisstour",
     "year": "Année",
-    "chChampionship": "Championnat CH",
-    "swisstourEvent": "Tournoi Swisstour",
+    "eventTypes": "Types de Tournoi",
     "saveEvent": "Enregistrer le Tournoi",
     "cancel": "Annuler",
     "required": "* requis",
     "minLength": "* minimum de 3 caractères",
     "mustBeNumber": "* doit être un nombre"
   },
+  "eventTypes": {
+    "SWISSTOUR": "Swisstour",
+    "JUNIOR_CUP": "Junior Cup",
+    "DOUBLES": "Doubles",
+    "INDEPENDENT": "Indépendant",
+    "SWISS_CHAMPIONSHIP": "Championnat Suisse",
+    "WOMENS": "Femmes"
+  },
   "eventListPublic": {
-    "title": "Tournois Swisstour",
+    "title": "Calendrier Swiss Disc Golf",
     "date": "Date",
     "displayName": "Tournoi",
     "location": "Lieu",
@@ -72,7 +79,14 @@
     "noEvents": "Aucun tournoi prévu pour",
     "infoButton": "Info",
     "registrationButton": "Inscription",
-    "resultsButton": "Résultats"
+    "resultsButton": "Résultats",
+    "viewOnPdga": "Voir sur PDGA →",
+    "viewResultsOnPdga": "Voir les résultats sur PDGA →",
+    "listLayout": "Liste",
+    "tilesLayout": "Tuiles",
+    "layoutToggle": "Afficher les tournois en tuiles",
+    "filterByType": "Filtrer par type",
+    "noEventsForFilter": "Aucun tournoi pour les types sélectionnés"
   },
   "eventList": {
     "addEvent": "Ajouter un Tournoi",
@@ -84,6 +98,7 @@
     "championship": "Championnat",
     "date": "Date",
     "addResults": "Ajouter des Résultats",
+    "addResultsRequirements": "Uniquement possible pour les tournois Swisstour avec un numéro de tournoi PDGA",
     "removeResults": "Supprimer les Résultats",
     "loading": "Chargement...",
     "deleteConfirm": "Êtes-vous sûr de vouloir supprimer le tournoi pdga"

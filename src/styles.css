@@ -7,3 +7,25 @@ body {
   margin: 0;
   font-family: Roboto, 'Helvetica Neue', sans-serif;
 }
+
+/* Match Angular Material form fields with existing Tailwind input styling */
+.mat-mdc-form-field {
+  --mdc-outlined-text-field-outline-color: #d1d5db; /* border-gray-300 */
+  --mdc-outlined-text-field-hover-outline-color: #9ca3af; /* border-gray-400 */
+  --mdc-outlined-text-field-focus-outline-color: #6366f1; /* indigo-500 */
+  --mdc-outlined-text-field-container-shape: 0.375rem; /* rounded-md */
+}
+
+.mat-mdc-text-field-wrapper {
+  background-color: white !important;
+}
+
+.mdc-text-field--outlined {
+  --mdc-outlined-text-field-outline-width: 1px;
+}
+
+/* Remove vertical line in notched outline */
+.mdc-notched-outline__notch {
+  border-left: none !important;
+  border-right: none !important;
+}

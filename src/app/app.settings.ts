@@ -1,4 +1,5 @@
 import { InjectionToken } from '@angular/core';
+import { version } from '../../package.json';
 
 export interface AppSettings {
   title: string;
@@ -11,7 +12,7 @@ export interface AppSettings {
 
 export const appSettings: AppSettings = {
   title: 'Swisstour Discgolf',
-  version: '0.0.0',
+  version,
   baseUrl: 'http://localhost:8080',
   apiUrl: 'http://localhost:8080/api',
   currentYear: 2026,

@@ -26,6 +26,8 @@ const loadingServiceMock = {
 const translateServiceMock = {
   instant: jasmine.createSpy('instant').and.returnValue(''),
   get: jasmine.createSpy('get').and.returnValue(of('')),
+  getBrowserLang: jasmine.createSpy('getBrowserLang').and.returnValue('en'),
+  use: jasmine.createSpy('use').and.returnValue(of({})),
   onLangChange: new EventEmitter(),
   onTranslationChange: new EventEmitter(),
   onDefaultLangChange: new EventEmitter()
