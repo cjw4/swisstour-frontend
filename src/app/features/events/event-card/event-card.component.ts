@@ -2,6 +2,7 @@ import { Component, computed, inject, input, signal } from '@angular/core';
 import { NgClass } from '@angular/common';
 import { EventDto } from '../../../api/models/event-dto';
 import { LanguageService } from '../../../core/services/language.service';
+import { getEventTheme, isHighPointsEvent } from '../event-theme';
 import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
@@ -18,18 +19,6 @@ export class EventCardComponent {
   isExpanded = signal(false);
 
   private today = new Date().toISOString().split('T')[0];
-  private weekStart = (() => {
-    const d = new Date();
-    const day = d.getDay();
-    d.setDate(d.getDate() - (day === 0 ? 6 : day - 1));
-    return d.toISOString().split('T')[0];
-  })();
-  private weekEnd = (() => {
-    const d = new Date();
-    const day = d.getDay();
-    d.setDate(d.getDate() + (day === 0 ? 0 : 7 - day));
-    return d.toISOString().split('T')[0];
-  })();
 
   startDay = computed(() => {
     const start = this.eventDto().startDate;
@@ -80,19 +69,12 @@ export class EventCardComponent {
     }
   });
 
-  isHighlighted = computed(() => {
-    const type = this.eventDto().swisstourType;
-    return type === 'Pro' || type === 'Championship' || type === 'Finals';
-  });
+  theme = computed(() => getEventTheme(this.eventDto()));
+  isBold = computed(() => isHighPointsEvent(this.eventDto()));
 
   isPast = computed(() => {
     const end = this.eventDto().endDate;
     return !!end && end < this.today;
-  });
-
-  isThisWeek = computed(() => {
-    const start = this.eventDto().startDate;
-    return !!start && start >= this.weekStart && start <= this.weekEnd;
   });
 
   hasExpandableContent = computed(() => {
@@ -103,15 +85,10 @@ export class EventCardComponent {
 
   cardClasses = computed(() => {
     const past = this.isPast();
-    const thisWeek = this.isThisWeek();
-    const highlighted = this.isHighlighted();
-    return {
-      'bg-gray-300 opacity-75': past,
-      'bg-green-50': !past && thisWeek,
-      'bg-gradient-to-r from-amber-50 to-white': !past && !thisWeek && highlighted,
-      'bg-white': !past && !thisWeek && !highlighted,
-      'border-l-4 border-amber-500': highlighted
-    };
+    const theme = this.theme();
+    const border = theme ? `border-l-4 ${theme.border}` : '';
+    if (past) return `bg-gray-300 opacity-75 ${border}`;
+    return `${theme?.background ?? 'bg-white'} ${border}`;
   });
 
   toggle(): void {

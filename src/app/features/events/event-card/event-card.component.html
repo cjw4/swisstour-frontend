@@ -39,9 +39,9 @@
     <div class="flex-1 min-w-0">
       <p
         class="truncate leading-snug text-gray-900"
-        [class.font-bold]="isHighlighted()"
-        [class.text-lg]="isHighlighted()"
-        [class.text-base]="!isHighlighted()"
+        [class.font-bold]="isBold()"
+        [class.text-lg]="isBold()"
+        [class.text-base]="!isBold()"
       >
         {{ eventDto().displayName }}
       </p>

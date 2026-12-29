@@ -41,12 +41,14 @@
       </thead>
       <tbody class="divide-y divide-gray-200">
         @for (event of events(); track $index) {
-          <tr
-            [class.bg-gray-200]="event.endDate && event.endDate < today"
-            [class.opacity-50]="event.endDate && event.endDate < today"
-            [class.bg-green-100]="event.startDate && event.startDate >= weekStart && event.startDate <= weekEnd"
-          >
-            <td class="min-w-13 pl-3 py-1 whitespace-nowrap text-gray-700">
+          @let theme = getEventTheme(event);
+          @let past = !!event.endDate && event.endDate < today;
+          @let bold = isHighPointsEvent(event);
+          <tr [class]="!past ? theme?.background : ''" [class.bg-gray-200]="past" [class.opacity-50]="past">
+            <td
+              class="min-w-13 pl-3 py-1 whitespace-nowrap text-gray-700 border-l-4"
+              [class]="theme?.border ?? 'border-transparent'"
+            >
               @switch (event.swisstourType) {
                 @case ('Pro') {
                   <img src="/assets/images/tour_logo_200.png" alt="Pro" class="h-10 w-auto shrink-0" />
@@ -65,24 +67,10 @@
                 }
               }
             </td>
-            <td
-              class="px-6 py-4 whitespace-nowrap text-gray-700"
-              [class.bold-font]="
-                event.swisstourType === 'Pro' ||
-                event.swisstourType === 'Championship' ||
-                event.swisstourType === 'Finals'
-              "
-            >
+            <td class="px-6 py-4 whitespace-nowrap text-gray-700" [class.bold-font]="bold">
               {{ event.startDate | dateRange: event.endDate : language() }}
             </td>
-            <td
-              class="px-6 py-4 whitespace-nowrap text-gray-700"
-              [class.bold-font]="
-                event.swisstourType === 'Pro' ||
-                event.swisstourType === 'Championship' ||
-                event.swisstourType === 'Finals'
-              "
-            >
+            <td class="px-6 py-4 whitespace-nowrap text-gray-700" [class.bold-font]="bold">
               @if (event.eventId) {
                 <a
                   [href]="'https://www.pdga.com/tour/event/' + event.eventId"
@@ -94,24 +82,10 @@
                 {{ event.displayName }}
               }
             </td>
-            <td
-              class="px-6 py-4 whitespace-nowrap text-gray-700"
-              [class.bold-font]="
-                event.swisstourType === 'Pro' ||
-                event.swisstourType === 'Championship' ||
-                event.swisstourType === 'Finals'
-              "
-            >
+            <td class="px-6 py-4 whitespace-nowrap text-gray-700" [class.bold-font]="bold">
               {{ event.city }}
             </td>
-            <td
-              class="px-6 py-4 whitespace-nowrap text-gray-700"
-              [class.bold-font]="
-                event.swisstourType === 'Pro' ||
-                event.swisstourType === 'Championship' ||
-                event.swisstourType === 'Finals'
-              "
-            >
+            <td class="px-6 py-4 whitespace-nowrap text-gray-700" [class.bold-font]="bold">
               {{ event.registrationStart | dateRange: undefined : language() }}
             </td>
             @if (event.hasResults) {
