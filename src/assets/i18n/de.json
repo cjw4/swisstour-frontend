@@ -51,7 +51,6 @@
     "swisstourPoints": "Swisstour Punkte",
     "swisstourType": "Swisstour Typ",
     "year": "Jahr",
-    "chChampionship": "CH Meisterschaft",
     "eventTypes": "Turnierarten",
     "saveEvent": "Turnier speichern",
     "cancel": "Abbrechen",
@@ -63,7 +62,9 @@
     "SWISSTOUR": "Swisstour",
     "JUNIOR_CUP": "Junior Cup",
     "DOUBLES": "Doubles",
-    "INDEPENDENT": "Unabhängig"
+    "INDEPENDENT": "Unabhängig",
+    "SWISS_CHAMPIONSHIP": "Schweizermeisterschaft",
+    "WOMENS": "Damen"
   },
   "eventListPublic": {
     "title": "Swisstour Turniere",

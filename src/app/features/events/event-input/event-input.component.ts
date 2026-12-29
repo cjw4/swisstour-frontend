@@ -17,12 +17,12 @@ import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
-import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatButtonModule } from '@angular/material/button';
 import { MAT_DATE_LOCALE, provideNativeDateAdapter } from '@angular/material/core';
 
-// Id of the SWISSTOUR event type in the backend
+// Ids of the event types in the backend
 const SWISSTOUR_EVENT_TYPE = 1;
+const SWISS_CHAMPIONSHIP_EVENT_TYPE = 5;
 
 @Component({
   selector: 'app-event-create',
@@ -34,7 +34,6 @@ const SWISSTOUR_EVENT_TYPE = 1;
     MatInputModule,
     MatFormFieldModule,
     MatSelectModule,
-    MatCheckboxModule,
     MatButtonModule
   ],
   templateUrl: './event-input.component.html',
@@ -93,7 +92,6 @@ export class EventInputComponent implements OnInit {
             registrationLink: event.registrationLink,
             registrationStart: event.registrationStart,
             swisstourType: event.swisstourType,
-            isChampionship: event.isChampionship,
             eventTypes: event.eventTypes,
             startDate: event.startDate,
             endDate: event.endDate
@@ -141,7 +139,6 @@ export class EventInputComponent implements OnInit {
     registrationLink: new FormControl(''),
     registrationStart: new FormControl(''),
     swisstourType: new FormControl({ value: '', disabled: true }, [Validators.required]),
-    isChampionship: new FormControl(false),
     startDate: new FormControl(''),
     endDate: new FormControl('')
   });
@@ -175,19 +172,20 @@ export class EventInputComponent implements OnInit {
 
     const rawValue = this.eventForm.getRawValue();
     const isSwisstour = this.isSwisstour();
+    const eventTypes = rawValue.eventTypes ?? [];
     const formValue: EventDto = {
       ...rawValue,
       displayName: rawValue.displayName ?? undefined,
       infoLink: rawValue.infoLink ?? undefined,
       registrationLink: rawValue.registrationLink ?? undefined,
       registrationStart: this.formatDate(rawValue.registrationStart),
-      eventTypes: rawValue.eventTypes ?? [],
+      eventTypes,
       swisstourType: isSwisstour ? (rawValue.swisstourType ?? undefined) : undefined,
       eventId: rawValue.eventId ?? undefined,
       points: isSwisstour ? (rawValue.points ?? 0) : 0,
       year: rawValue.year ?? undefined,
       city: rawValue.city ?? undefined,
-      isChampionship: rawValue.isChampionship ?? false,
+      isChampionship: eventTypes.includes(SWISS_CHAMPIONSHIP_EVENT_TYPE),
       isSwisstour,
       startDate: this.formatDate(rawValue.startDate),
       endDate: this.formatDate(rawValue.endDate)

@@ -9,7 +9,7 @@ export interface PlayerEventsDto {
   division?: string;
   endDate?: string;
   eventId?: number;
-  eventTypes?: Array<1 | 2 | 3 | 4>;
+  eventTypes?: Array<1 | 2 | 3 | 4 | 5 | 6>;
   hasResults?: boolean;
   id?: number;
   infoLink?: string;
