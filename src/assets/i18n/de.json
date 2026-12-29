@@ -98,6 +98,7 @@
     "championship": "Meisterschaft",
     "date": "Datum",
     "addResults": "Ergebnisse hinzufügen",
+    "addResultsRequirements": "Nur für Swisstour-Turniere mit PDGA-Turniernummer möglich",
     "removeResults": "Ergebnisse entfernen",
     "loading": "Wird geladen...",
     "deleteConfirm": "Möchten Sie das PDGA-Turnier wirklich löschen"

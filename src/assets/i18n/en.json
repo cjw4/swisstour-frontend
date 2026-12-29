@@ -98,6 +98,7 @@
     "championship": "Championship",
     "date": "Date",
     "addResults": "Add Results",
+    "addResultsRequirements": "Only possible for Swisstour events with a PDGA event number",
     "removeResults": "Remove Results",
     "loading": "Loading...",
     "deleteConfirm": "Are you sure you want to delete pdga event"

@@ -110,8 +110,9 @@
                   <button
                     class="inline-flex items-center md:rounded-md md:bg-green-600 px-3 py-1 text-sm font-sm text-gray-100 md:shadow-sm md:hover:bg-green-500 focus:outline-none"
                     (click)="addResults(event.id!)"
-                    [disabled]="event.hasResults"
-                    [ngClass]="{ 'disabled-button': event.hasResults }"
+                    [disabled]="!canAddResults(event)"
+                    [ngClass]="{ 'disabled-button': !canAddResults(event) }"
+                    [title]="canAddResults(event) ? '' : ('eventList.addResultsRequirements' | translate)"
                   >
                     <span class="hidden md:flex">{{ 'eventList.addResults' | translate }}</span
                     ><span class="md:hidden">➕</span>

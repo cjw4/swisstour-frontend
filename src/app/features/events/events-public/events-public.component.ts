@@ -55,8 +55,8 @@ export class EventsPublicComponent implements OnInit {
   isDesktop = toSignal(this.breakpointObserver.observe(DESKTOP_QUERY).pipe(map((state) => state.matches)), {
     initialValue: this.breakpointObserver.isMatched(DESKTOP_QUERY)
   });
-  // Tiles are the default unless the list was explicitly selected before
-  viewType = signal<EventViewType>(localStorage.getItem(VIEW_TYPE_STORAGE_KEY) === 'list' ? 'list' : 'tiles');
+  // The list is the default unless the tiles were explicitly selected before
+  viewType = signal<EventViewType>(localStorage.getItem(VIEW_TYPE_STORAGE_KEY) === 'tiles' ? 'tiles' : 'list');
   showTiles = computed(() => !this.isDesktop() || this.viewType() === 'tiles');
 
   ngOnInit(): void {

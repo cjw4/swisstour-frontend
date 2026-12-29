@@ -83,6 +83,11 @@ export class EventListComponent implements OnInit {
     this.selectedEvent.emit(id);
   }
 
+  // Results are fetched from PDGA and only count for the swisstour
+  canAddResults(event: EventDto): boolean {
+    return event.isSwisstour && !!event.eventId;
+  }
+
   public addResults(id: number) {
     this.loadingService.loadingOn();
     this.eventService
